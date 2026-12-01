@@ -41,7 +41,10 @@ The built-in excerpt is the City of Vancouver's **R1-1 (Residential Inclusive)**
 - Plain JavaScript, no framework, no build step
 - Calls Claude directly from the browser using **your own Anthropic API key**, via the `anthropic-dangerous-direct-browser-access` header, the documented "bring your own key" pattern for client-side apps. The key is kept in your browser's localStorage only, never sent anywhere but directly to Anthropic, and never touches this site, there is no backend, it's a static page.
 - A prompt prefill (`{`) forces a bare JSON object back from the model on every call, retrieval, synthesis, verification, and narration alike, parsed and rendered directly, no free-form text to sanitize
-- Verified with mocked request-interception tests covering the full retrieve/answer/verify sequence, the short-circuit path when retrieval finds nothing, the deterministic feasibility math (hand-checked against the code independently before trusting the test), and the FSR-bonus branch, before ever touching a real API key
+- Tested without a real API key (tests added to this repository in December 2026):
+  - `npm test`: deterministic tests of the knowledge base and `computeFeasibility` (worked 10 m x 37 m example, the FSR 0.70 to 1.00 rental branch, inclusive unit-count thresholds, the 3-storey cap, and lots too shallow for the setbacks).
+  - `npm run test:pipeline`: request-interception tests that run the real page in Chromium and answer each API call with a scripted response, covering the grounded retrieve/answer/verify path, the one-call "not covered" short-circuit, discarding non-existent clause ids, verifier warnings, a failed verification that still shows the answer, API errors and malformed model output, the site check sending its computed numbers unchanged, and the key being sent only to api.anthropic.com. These test the pipeline's logic, not the quality of a real model's answers.
+- Known limitations, kept as they are and covered by tests: the site check asks for an API key before running even its deterministic arithmetic, and if the narration call fails the computed table is not shown.
 
 ## Run it locally
 
@@ -50,3 +53,8 @@ No build step. Serve the folder and open `index.html`:
 ```
 npx serve .
 ```
+
+## Licence
+
+MIT, for Roman Jahandideh's original code and documentation only. City of Vancouver data and regulatory content,
+and third-party libraries, keep their own terms and attribution; see [LICENSE](LICENSE) for the full scope.

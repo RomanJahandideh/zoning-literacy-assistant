@@ -7,9 +7,9 @@
   // single-family-only RS zoning citywide in November 2023. Numbers verified
   // against multiple current sources. Structured as individually addressable
   // clauses (not one flat blob of text) so the system can retrieve only the
-  // clauses relevant to a given question, the way the lab's own description
-  // of "retrieves source clauses" implies, rather than stuffing the whole
-  // document into every prompt. Numeric fields on clauses 2-5 back the
+  // clauses relevant to a given question, so the evidence behind an answer can be
+  // shown clause by clause, rather than stuffing the whole document into
+  // every prompt. Numeric fields on clauses 2-5 back the
   // deterministic feasibility checker below; the LLM narrates those numbers,
   // it never computes them, to keep the arithmetic hallucination-free.
   // ==========================================================================
@@ -149,9 +149,8 @@
   // Three-stage grounded Q&A pipeline: retrieve the relevant clause IDs,
   // synthesize an answer from only those clauses' full text, then an
   // independent verification pass checks the answer against the quotes it
-  // used and flags any clause the retrieval step may have missed. Mirrors
-  // the retrieve -> generate -> review pattern the lab's own project
-  // description uses for massing proposals, applied here to a question
+  // used and flags any clause the retrieval step may have missed. This is a
+  // retrieve -> generate -> review pattern, applied here to a question
   // instead of a 3D form.
   // ==========================================================================
 
